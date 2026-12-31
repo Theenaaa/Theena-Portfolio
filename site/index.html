@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#061b15" />
+    <title>Theena Thayalan N S — The Pavilion</title>
+    <meta
+      name="description"
+      content="Theena Thayalan N S, software developer in Chennai. Explore projects, internship experience, skills, education and achievements through a heritage cricket portfolio."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" as="image" href="pavilion-bg.jpg" />
+    <link rel="preload" as="image" href="theena-portrait.png" />
+    <link rel="preload" as="font" href="type/Fraunces_400Regular.woff" type="font/woff" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      href="type/Fraunces_400Regular_Italic.woff"
+      type="font/woff"
+      crossorigin
+    />
+    <link rel="preload" as="font" href="type/DMSans_400Regular.woff" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="pavilion.css" />
+    <link rel="stylesheet" href="heritage.css" />
+    <script defer src="match.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#profile">Skip to player profile</a>
+    <svg
+      aria-hidden="true"
+      style="position: absolute; width: 0; height: 0; overflow: hidden"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol id="play" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M5 4.6q0-2 1.8-1l13 7.4q1.7 1 0 2l-13 7.4q-1.8 1-1.8-1Z" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z" />
+      </symbol>
+      <symbol id="exit" viewBox="0 0 24 24">
+        <path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.7" fill="none" />
+      </symbol>
+      <symbol id="menu" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-width="1.6" d="M2 8h20M2 16h20" />
+      </symbol>
+      <symbol id="doc" viewBox="0 0 24 24">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          d="M5 2h9l5 5v15H5zM14 2v5h5M8 12h8M8 16h6"
+        />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24">
+        <path d="M3 12h18M12 3v18" fill="none" stroke="currentColor" stroke-width="1.8" />
+      </symbol>
+    </svg>
+
+    <!-- Compact sticky navigation bar revealed after scrolling past the hero -->
+    <div id="stickyNav" class="sticky-nav" aria-hidden="true">
+      <div class="sticky-inner">
+        <a class="sticky-logo" href="#pavilion" tabindex="-1">
+          <img src="mark.svg" alt="" width="28" height="28" />
+          <span>The Pavilion</span>
+        </a>
+        <nav class="sticky-links" aria-label="Section navigation">
+          <a href="#profile" tabindex="-1">Profile</a>
+          <a href="#experience" tabindex="-1">Experience</a>
+          <a href="#projects" tabindex="-1">Projects</a>
+          <a href="#stats" tabindex="-1">Stats</a>
+          <a href="#kit" tabindex="-1">Skills</a>
+          <a href="#contact" tabindex="-1">Contact</a>
+        </nav>
+        <a
+          class="sticky-resume"
+          href="Theena-Thayalan-Resume.pdf"
+          target="_blank"
+          rel="noopener"
+          tabindex="-1"
+        >
+          <svg class="icon"><use href="#doc" /></svg>Résumé
+        </a>
+      </div>
+    </div>
+
+    <main>
+      <!-- 01. THE PAVILION — HERO SECTION (preserved composition) -->
+      <section id="pavilion" aria-label="The Pavilion, animated cricket portfolio" data-mode="cover">
+        <div class="scene" aria-hidden="true">
+          <img
+            class="poster"
+            alt=""
+            src="pavilion-bg.jpg"
+            width="1344"
+            height="756"
+            fetchpriority="high"
+            decoding="sync"
+          />
+          <div class="ambient"></div>
+          <img
+            class="hero-portrait"
+            alt="Theena Thayalan N S, software developer"
+            src="theena-portrait.png"
+            width="651"
+            height="1034"
+            fetchpriority="high"
+            decoding="sync"
+          />
+          <img class="result-frame" alt="" width="1280" height="720" decoding="async" />
+          <video playsinline muted preload="none" tabindex="-1" aria-hidden="true"></video>
+          <div class="shade"></div>
+          <div class="impact"></div>
+          <div class="grain"></div>
+          <div class="shutter"></div>
+        </div>
+        <header>
+          <a class="logo" href="#pavilion" aria-label="The Pavilion, home"
+            ><img src="mark.svg" alt="" width="44" height="44" />The Pavilion</a
+          >
+          <nav aria-label="Portfolio" id="mainNav">
+            <a href="#profile">Profile</a><a href="#experience">Experience</a
+            ><a href="#projects">Projects</a><a href="#stats">Stats</a><a href="#kit">Skills</a
+            ><a href="#contact">Contact</a>
+          </nav>
+          <a class="resume" href="Theena-Thayalan-Resume.pdf" target="_blank" rel="noopener"
+            ><svg class="icon"><use href="#doc" /></svg>Résumé</a
+          >
+          <button
+            class="mobileMenu"
+            aria-controls="mainNav"
+            aria-label="Navigation"
+            aria-expanded="false"
+          >
+            <svg class="icon"><use href="#menu" /></svg>
+          </button>
+          <button id="skipShot" hidden aria-label="Skip animation">
+            <span>Skip animation</span>
+          </button>
+          <button id="endFilm" hidden aria-label="Close innings">
+            <svg class="icon"><use href="#exit" /></svg> <span>Exit innings</span>
+          </button>
+        </header>
+        <div id="cover" class="story intro">
+          <div class="eyebrow">Software developer</div>
+          <h1>Theena<br /><em>Thayalan N S</em></h1>
+          <p>I build cloud applications and dashboards with AWS, Java and SQL.</p>
+          <div class="actions">
+            <button class="solid" id="begin">
+              <svg class="icon"><use href="#play" /></svg>Play innings</button
+            ><a href="#projects" class="under">View projects</a>
+          </div>
+        </div>
+        <div id="walkout" class="story" hidden>
+          <div class="eyebrow">Player stats</div>
+          <h2>Theena <em>Thayalan N S</em></h2>
+          <div class="records"></div>
+        </div>
+        <div id="live" hidden>
+          <div class="board">
+            <span>Theena</span>
+            <strong>0*</strong>
+            <small>0.0 ov</small>
+            <span class="balls" aria-hidden="true"><i></i><i></i></span>
+          </div>
+        </div>
+        <div id="six" hidden>
+          <div class="crest">
+            <span class="rays" aria-hidden="true"></span>
+            <span class="ring" aria-hidden="true"></span>
+            <i>6</i>
+            <span>Six runs</span>
+          </div>
+        </div>
+        <div id="reveal" class="story" hidden>
+          <div class="eyebrow"></div>
+          <h2></h2>
+          <p></p>
+          <div class="actions">
+            <button class="solid" id="case">Explore project</button
+            ><button class="under" id="next">
+              <span class="next-label"></span><i class="next-bar" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div id="waiting" hidden>
+          <span class="spinner" aria-hidden="true"></span>Loading innings…
+        </div>
+        <p id="notice" role="status" class="sr"></p>
+        <div class="rail">
+          <div class="location">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path
+                d="M12 22C9 18.3 4.5 13 4.5 9a7.5 7.5 0 1 1 15 0c0 4-4.5 9.3-7.5 13Zm2.6-13a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              /></svg
+            >Chennai, India
+          </div>
+          <button id="toggle" hidden aria-label="Pause innings">
+            <svg class="icon"><use href="#pause" /></svg>
+          </button>
+          <div class="timeline" aria-label="Innings chapters">
+            <button data-jump="0"><i></i>Walkout</button
+            ><button data-jump="1"><i></i>Lofted drive</button
+            ><button data-jump="2"><i></i>Pull shot</button>
+          </div>
+          <button id="sound" aria-label="Stadium sound" aria-pressed="false">
+            <b aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></b><span>Sound off</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 02. PLAYER PROFILE — ILLUSTRATED VINTAGE CRICKET ANNUAL -->
+      <section id="profile" class="h-sheet parchment annual-section" aria-labelledby="profileHeading">
+        <div class="annual-art" aria-hidden="true">
+          <img
+            src="profile-annual.jpg"
+            width="1152"
+            height="864"
+            loading="lazy"
+            decoding="async"
+            alt=""
+            class="annual-img"
+          />
+          <div class="annual-fade"></div>
+        </div>
+        <div class="h-inner profile-annual-grid">
+          <div class="profile-copy" data-reveal>
+            <div class="h-eyebrow">The player</div>
+            <h2 id="profileHeading">Player <em>Profile</em></h2>
+            <p class="h-lead">
+              I’m <strong>Theena Thayalan N S</strong>, a final-year Electronics and Communication
+              Engineering student at Sri Sairam Engineering College, Chennai. My interest in
+              software development began with <strong>Java</strong> and grew into a passion for
+              <strong>cloud computing</strong> and <strong>backend development</strong>.
+            </p>
+            <p class="h-lead">
+              I enjoy building applications that solve everyday problems. My recent work includes an
+              <strong>AWS-based invoice risk assessment system</strong> and an administrative
+              dashboard for <strong>SahaYatri</strong>, a Smart India Hackathon 2025 finalist
+              project.
+            </p>
+
+            <dl class="annual-record">
+              <div>
+                <dt>Home Ground</dt>
+                <dd>Chennai, India</dd>
+              </div>
+              <div>
+                <dt>Playing Role</dt>
+                <dd>Software Developer</dd>
+              </div>
+              <div>
+                <dt>Speciality</dt>
+                <dd>Cloud &amp; Backend Development</dd>
+              </div>
+              <div>
+                <dt>Jersey Number</dt>
+                <dd class="jersey-num">8</dd>
+              </div>
+            </dl>
+            <div class="seam-divider" aria-hidden="true">
+              <span class="seam-line"></span>
+              <span class="seam-ball"></span>
+            </div>
+
+            <div class="h-links">
+              <a class="h-text-link" href="#experience">See debut innings →</a>
+              <a
+                class="h-text-link"
+                href="Theena-Thayalan-Resume.pdf"
+                target="_blank"
+                rel="noopener"
+                >Download résumé ↗</a
+              >
+            </div>
+          </div>
+          <figure class="profile-mobile-art">
+            <img
+              src="profile-annual.jpg"
+              width="1152"
+              height="864"
+              loading="lazy"
+              decoding="async"
+              alt="Vintage engraved illustration of a Test cricketer wearing THEENA and number 8 raising his willow bat in front of a historic pavilion"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- 03. MY DEBUT INNINGS — FULL-WIDTH HISTORIC DRESSING ROOM -->
+      <section id="experience" class="h-sheet room-section" aria-labelledby="experienceHeading">
+        <div class="room-full-bg" aria-hidden="true">
+          <img
+            src="dressing-room.jpg"
+            width="1344"
+            height="756"
+            loading="lazy"
+            decoding="async"
+            alt=""
+            class="room-bg-img"
+          />
+          <div class="room-bg-shade"></div>
+          <div class="dust-motes">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="h-inner room-grid">
+          <div class="locker-space" data-reveal>
+            <div class="locker-mobile-crop">
+              <img
+                src="dressing-room.jpg"
+                width="1344"
+                height="756"
+                loading="lazy"
+                decoding="async"
+                alt="Historic dark walnut cricket locker holding a forest-green debut cap with number 8, cream THEENA 8 jersey, willow bat, gloves and red leather ball"
+              />
+            </div>
+            <!-- Compact engraved brass nameplate mounted visually on the locker -->
+            <div class="locker-plate">
+              <div class="brass-sheen" aria-hidden="true"></div>
+              <strong>Theena Thayalan N S</strong>
+              <span>Professional Debut · 2024</span>
+            </div>
+          </div>
+
+          <article class="room-copy" data-reveal>
+            <div class="h-eyebrow on-dark">Professional experience</div>
+            <h2 id="experienceHeading" class="on-dark">My Debut <em>Innings</em></h2>
+
+            <div class="room-role">
+              <div>
+                <h3>Web Development Intern</h3>
+                <div class="room-org">Tech Octanet Services Pvt Ltd</div>
+              </div>
+              <div class="room-date">June 2024 – August 2024</div>
+            </div>
+
+            <p class="room-lead">
+              During my first internship, I worked with a team to build responsive web interfaces
+              and learned how layout, navigation and visual consistency shape the user experience.
+            </p>
+
+            <div class="room-sub">Innings Highlights</div>
+            <ul class="room-list">
+              <li>
+                Developed a landing page and a to-do list interface using semantic HTML and CSS.
+              </li>
+              <li>
+                Used CSS Flexbox to adapt layouts across desktop and mobile screens.
+              </li>
+              <li>
+                Worked with teammates to improve navigation and maintain visual consistency.
+              </li>
+            </ul>
+
+            <div class="room-sub">The Kit Used</div>
+            <div class="kit-chips">
+              <span>
+                <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true">
+                  <path
+                    d="M3 2l1.2 13L10 18l5.8-3L17 2H3zm11 5H7.6l.2 2.4h6l-.5 5.2L10 15.8l-3.3-1.2-.2-2.2h1.9l.1 1 1.5.5 1.5-.5.2-2.1H6.1L5.6 5.1h8.8L14 7z"
+                    fill="currentColor"
+                  />
+                </svg>
+                HTML5
+              </span>
+              <span>
+                <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true">
+                  <path
+                    d="M3 2l1.2 13L10 18l5.8-3L17 2H3zm10.9 5H6.6l.2 2h6.8l-.4 5-3.2 1.2L6.8 14l-.2-2.2h1.9l.1 1.1 1.4.5 1.4-.5.2-2H6.1L5.6 5h8.7l-.4 2z"
+                    fill="currentColor"
+                  />
+                </svg>
+                CSS3
+              </span>
+              <span>
+                <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true">
+                  <rect x="2" y="4" width="6" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  <rect x="10" y="4" width="8" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  <rect x="10" y="11" width="8" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                Flexbox
+              </span>
+            </div>
+
+            <div class="room-actions">
+              <button type="button" class="h-btn-light" id="openExperience">
+                View match report
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04. SIGNATURE SHOTS — ARCHITECTURAL STADIUM MODEL & SCOREBOOK -->
+      <section id="projects" class="h-sheet parchment shots-section" aria-labelledby="projectsHeading">
+        <div class="h-inner">
+          <div class="shots-head" data-reveal>
+            <div>
+              <div class="h-eyebrow">The scorecard</div>
+              <h2 id="projectsHeading">Signature <em>Shots</em></h2>
+              <p class="shots-sub">
+                Two projects. Two different challenges. Explore how I approached each one.
+              </p>
+            </div>
+            <button class="outline h-btn-outline" data-jump="0">
+              <svg class="icon"><use href="#play" /></svg>Play innings
+            </button>
+          </div>
+
+          <div class="wagon-wrap model-wrap" data-reveal>
+            <div class="wagon-stage model-stage">
+              <div class="wagon-tilt model-tilt" id="wagonTilt">
+                <img
+                  src="stadium-model.jpg"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Elevated architectural miniature model of a historic Test cricket ground with mowed turf, clay pitch, pavilion and stands"
+                  class="stadium-img"
+                />
+                <svg
+                  id="wagonSvg"
+                  class="stadium-overlay"
+                  viewBox="0 0 1152 864"
+                  role="img"
+                  aria-label="Interactive shot trajectories over the miniature cricket stadium"
+                >
+                  <defs>
+                    <radialGradient id="wwBallRed" cx="35%" cy="30%" r="65%">
+                      <stop offset="0%" stop-color="#e35656" />
+                      <stop offset="55%" stop-color="#922f28" />
+                      <stop offset="100%" stop-color="#4e110d" />
+                    </radialGradient>
+                  </defs>
+
+                  <!-- SHOT 01: LOFTED DRIVE (Antique Gold -> Long-Off boundary) -->
+                  <g
+                    class="ww-shot ww-shot-0"
+                    data-shot="0"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Shot 01: Lofted drive — Invoice Risk Management System"
+                  >
+                    <path d="M576,528 Q355,215 224,358" fill="none" stroke="transparent" stroke-width="56" />
+                    <path
+                      id="arcDrive"
+                      class="shot-arc"
+                      d="M576,528 Q355,215 224,358"
+                      fill="none"
+                      stroke="#c5a46d"
+                      stroke-width="4.2"
+                      stroke-linecap="round"
+                    />
+                    <circle class="shot-ball" r="9.5" fill="url(#wwBallRed)" stroke="#f8f3e6" stroke-width="1.5">
+                      <animateMotion dur="1.8s" repeatCount="indefinite" rotate="auto">
+                        <mpath href="#arcDrive" />
+                      </animateMotion>
+                    </circle>
+                    <circle class="shot-ring" cx="224" cy="358" r="18" fill="none" stroke="#c5a46d" stroke-width="2" />
+                    <circle class="shot-dot" cx="224" cy="358" r="8" fill="#c5a46d" stroke="#061b15" stroke-width="2" />
+                  </g>
+
+                  <!-- SHOT 02: PULL SHOT (Crimson -> Deep Midwicket boundary) -->
+                  <g
+                    class="ww-shot ww-shot-1"
+                    data-shot="1"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Shot 02: Pull shot — SahaYatri"
+                  >
+                    <path d="M576,528 Q795,245 928,392" fill="none" stroke="transparent" stroke-width="56" />
+                    <path
+                      id="arcPull"
+                      class="shot-arc"
+                      d="M576,528 Q795,245 928,392"
+                      fill="none"
+                      stroke="#922f28"
+                      stroke-width="4.2"
+                      stroke-linecap="round"
+                    />
+                    <circle class="shot-ball" r="9.5" fill="url(#wwBallRed)" stroke="#f8f3e6" stroke-width="1.5">
+                      <animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" rotate="auto">
+                        <mpath href="#arcPull" />
+                      </animateMotion>
+                    </circle>
+                    <circle class="shot-ring" cx="928" cy="392" r="18" fill="none" stroke="#922f28" stroke-width="2" />
+                    <circle class="shot-dot" cx="928" cy="392" r="8" fill="#922f28" stroke="#f8f3e6" stroke-width="2" />
+                  </g>
+                </svg>
+              </div>
+              <div class="wagon-caption">
+                <span>Hover a shot or scorebook entry · Jersey No. 8</span>
+              </div>
+            </div>
+
+            <aside class="scorecard-panel h-scorebook" aria-label="The Innings scorebook">
+              <div class="panel-head">
+                <span>The Innings</span>
+                <small>2 projects</small>
+              </div>
+              <div class="scorecard-row" data-project-row="0" tabindex="0">
+                <div class="row-top">
+                  <span class="row-no">01 · Lofted Drive</span>
+                  <span class="row-dot gold" aria-hidden="true"></span>
+                </div>
+                <h3>Invoice Risk Management System</h3>
+                <div class="row-meta">Serverless Cloud Application · AWS Lambda · S3 · DynamoDB</div>
+                <div class="row-actions">
+                  <button type="button" class="under" data-case="0">View case study</button>
+                  <button type="button" class="mini-btn" data-jump="1">
+                    <svg class="icon"><use href="#play" /></svg>Watch shot
+                  </button>
+                </div>
+              </div>
+              <div class="scorecard-row" data-project-row="1" tabindex="0">
+                <div class="row-top">
+                  <span class="row-no">02 · Pull Shot</span>
+                  <span class="row-dot red" aria-hidden="true"></span>
+                </div>
+                <h3>SahaYatri</h3>
+                <div class="row-meta">SIH 2025 Finalist · React.js · Node.js · PostgreSQL</div>
+                <div class="row-actions">
+                  <button type="button" class="under" data-case="1">View case study</button>
+                  <button type="button" class="mini-btn" data-jump="2">
+                    <svg class="icon"><use href="#play" /></svg>Watch shot
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Alternating Editorial Project Showcases (clean, tight, zero duplicate watch buttons) -->
+          <div class="h-showcases">
+            <article class="showcase" id="project-invoice" data-reveal>
+              <div class="showcase-visual">
+                <div class="laptop-mock" aria-label="Interactive sample preview of Invoice Risk Management dashboard">
+                  <div class="laptop-bar">
+                    <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="win-title">Invoice Risk Console · Sample data</span>
+                  </div>
+                  <div class="laptop-screen">
+                    <div class="app-tabs" role="tablist" aria-label="Sample invoices">
+                      <button type="button" class="app-tab is-active" role="tab" aria-selected="true" data-inv="0">
+                        INV-042 · Flagged
+                      </button>
+                      <button type="button" class="app-tab" role="tab" aria-selected="false" data-inv="1">
+                        INV-039 · Cleared
+                      </button>
+                    </div>
+                    <div class="inv-body" id="invPreview">
+                      <div class="inv-top">
+                        <div>
+                          <small>Extracted Supplier</small>
+                          <strong id="invVendor">Apex Supplies Pvt Ltd</strong>
+                        </div>
+                        <span class="risk-pill is-high" id="invRisk">High Risk</span>
+                      </div>
+                      <div class="inv-grid">
+                        <div><small>Invoice No.</small><span id="invNum">INV-042</span></div>
+                        <div><small>Amount</small><span id="invAmt">₹48,500</span></div>
+                        <div><small>OCR Status</small><span id="invOcr">Tesseract · Parsed</span></div>
+                        <div><small>Alert Channel</small><span id="invAlert">Amazon SNS sent</span></div>
+                      </div>
+                      <p class="inv-note" id="invNote">
+                        Supplier name differs from the purchase order record.
+                      </p>
+                      <div class="inv-actions">
+                        <button type="button" class="mock-btn primary" data-inv-decide="approve">Approve</button>
+                        <button type="button" class="mock-btn danger" data-inv-decide="reject">Reject</button>
+                        <span class="inv-status" id="invStatus" role="status"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="laptop-base" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="showcase-info">
+                <div class="innings-no">Innings 01 · Lofted drive</div>
+                <h3>Invoice Risk Management System</h3>
+                <div class="showcase-cat">Serverless Cloud Application</div>
+                <p>
+                  An event-driven AWS workflow that extracts invoice data from S3 uploads with
+                  Tesseract.js, calculates risk scores in DynamoDB, and alerts reviewers via Amazon
+                  SNS when an invoice needs attention.
+                </p>
+                <div class="tech-list compact">
+                  <span>AWS Lambda</span><span>Amazon S3</span><span>DynamoDB</span
+                  ><span>API Gateway</span><span>Amazon SNS</span><span>Tesseract.js</span>
+                </div>
+                <div class="showcase-cta">
+                  <button type="button" class="solid-ink" data-case="0">View case study</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="showcase reverse" id="project-sahayatri" data-reveal>
+              <div class="showcase-info">
+                <div class="innings-no">Innings 02 · Pull shot</div>
+                <div class="sih-badge">Smart India Hackathon 2025 · Finalist</div>
+                <h3>SahaYatri</h3>
+                <div class="showcase-cat">Eco-Cultural Tourism Platform</div>
+                <p>
+                  For our team’s Smart India Hackathon project, I developed the React.js
+                  administration dashboard and connected Node.js REST APIs with PostgreSQL so
+                  Jharkhand tourism officials can verify vendors, manage listings and monitor
+                  community activity.
+                </p>
+                <div class="tech-list compact">
+                  <span>React.js</span><span>Node.js</span><span>REST APIs</span
+                  ><span>PostgreSQL</span>
+                </div>
+                <div class="showcase-cta">
+                  <button type="button" class="solid-ink" data-case="1">View case study</button>
+                </div>
+              </div>
+              <div class="showcase-visual">
+                <div class="laptop-mock dash-mock" aria-label="Interactive sample preview of SahaYatri tourism admin dashboard">
+                  <div class="laptop-bar">
+                    <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="win-title">SahaYatri Admin · Sample data</span>
+                  </div>
+                  <div class="laptop-screen">
+                    <div class="app-tabs" role="tablist" aria-label="SahaYatri screens">
+                      <button type="button" class="app-tab is-active" role="tab" aria-selected="true" data-sy="vendors">
+                        Vendors
+                      </button>
+                      <button type="button" class="app-tab" role="tab" aria-selected="false" data-sy="listings">
+                        Listings
+                      </button>
+                      <button type="button" class="app-tab" role="tab" aria-selected="false" data-sy="map">
+                        Region Map
+                      </button>
+                    </div>
+                    <div class="sy-screen" data-sy-panel="vendors">
+                      <div class="sy-row">
+                        <div><strong>Forest Trail Guides</strong><small>Eco-cultural guide · Ranchi</small></div>
+                        <button type="button" class="mock-btn primary" id="syVerifyBtn">Verify</button>
+                      </div>
+                      <div class="sy-row">
+                        <div><strong>Netarhat Hill Crafts</strong><small>Artisan collective · Latehar</small></div>
+                        <span class="risk-pill is-clear">Verified</span>
+                      </div>
+                      <div class="sy-row">
+                        <div><strong>Betla Eco Stays</strong><small>Community homestay · Palamu</small></div>
+                        <span class="risk-pill is-wait">In review</span>
+                      </div>
+                      <div class="inv-status" id="syStatus" role="status"></div>
+                    </div>
+                    <div class="sy-screen" data-sy-panel="listings" hidden>
+                      <div class="sy-row">
+                        <div><strong>Sohrai Mural Workshop</strong><small>Cultural experience · Hazaribagh</small></div>
+                        <span class="risk-pill is-clear">Active</span>
+                      </div>
+                      <div class="sy-row">
+                        <div><strong>Hundru Falls Heritage Walk</strong><small>Guided trail · Ranchi</small></div>
+                        <span class="risk-pill is-clear">Active</span>
+                      </div>
+                      <div class="sy-row">
+                        <div><strong>Saranda Forest Camp</strong><small>Eco tourism · West Singhbhum</small></div>
+                        <span class="risk-pill is-wait">Pending docs</span>
+                      </div>
+                    </div>
+                    <div class="sy-screen" data-sy-panel="map" hidden>
+                      <svg class="jh-map" viewBox="0 0 360 190" role="img" aria-label="Stylized Jharkhand regional vendor hub map using sample locations">
+                        <path
+                          d="M78,46 L152,28 L236,34 L292,58 L302,102 L262,148 L194,166 L124,158 L72,130 L56,88 Z"
+                          fill="#154936"
+                          stroke="#c5a46d"
+                          stroke-opacity="0.7"
+                          stroke-width="1.3"
+                        />
+                        <path d="M104,104 Q168,84 226,112" fill="none" stroke="#c5a46d" stroke-opacity="0.5" stroke-dasharray="3 4" />
+                        <g class="map-pin"><circle cx="172" cy="108" r="5" fill="#c5a46d" /><text x="172" y="126" text-anchor="middle" fill="#f8f3e6" font-family="Mono, monospace" font-size="9">Ranchi</text></g>
+                        <g class="map-pin"><circle cx="116" cy="86" r="4" fill="#922f28" stroke="#f8f3e6" stroke-width="1" /><text x="116" y="76" text-anchor="middle" fill="#f8f3e6" font-family="Mono, monospace" font-size="8.5">Latehar</text></g>
+                        <g class="map-pin"><circle cx="198" cy="64" r="4" fill="#c5a46d" /><text x="198" y="54" text-anchor="middle" fill="#f8f3e6" font-family="Mono, monospace" font-size="8.5">Hazaribagh</text></g>
+                        <g class="map-pin"><circle cx="238" cy="128" r="4" fill="#922f28" stroke="#f8f3e6" stroke-width="1" /><text x="238" y="144" text-anchor="middle" fill="#f8f3e6" font-family="Mono, monospace" font-size="8.5">Jamshedpur</text></g>
+                      </svg>
+                      <small class="map-caption">Stylized Jharkhand region preview · sample hubs</small>
+                    </div>
+                  </div>
+                  <div class="laptop-base" aria-hidden="true"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. CAREER HIGHLIGHTS — THE HONOURS BOARD (WALNUT & EMERALD CLUB ROOM) -->
+      <section id="stats" class="h-sheet honours-room" aria-labelledby="statsHeading">
+        <div class="h-inner">
+          <div class="honours-board" data-reveal>
+            <div class="board-lamp" aria-hidden="true"></div>
+            <div class="board-head">
+              <div>
+                <div class="h-eyebrow on-dark">The honours board</div>
+                <h2 id="statsHeading" class="on-dark">Career <em>Highlights</em></h2>
+              </div>
+              <img src="mark.svg" width="58" height="58" alt="" />
+            </div>
+            <div class="records">
+              <div data-reveal>
+                <span>2025</span><strong>Smart India Hackathon</strong><span>Finalist with SahaYatri</span>
+              </div>
+              <div data-reveal>
+                <span>2026</span><strong>PwC Launchpad</strong><span>Consistent Crusader award</span>
+              </div>
+              <div data-reveal>
+                <span>2026</span><strong>IEEE SIGHT Tech4Good</strong
+                ><span>Team funding for solar power at a rural school</span>
+              </div>
+              <div data-reveal>
+                <span>2025–26</span><strong>IEEE SSIT</strong><span>Vice Chair and Design Lead</span>
+              </div>
+              <div data-reveal>
+                <span>2024–25</span><strong>IEEEXtreme</strong><span>Two programming competitions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. TECHNICAL ARSENAL — THE KIT BAG -->
+      <section id="kit" class="h-sheet parchment kit-section" aria-labelledby="kitHeading">
+        <div class="h-inner">
+          <div class="kit-head" data-reveal>
+            <div class="h-eyebrow">The kit bag</div>
+            <h2 id="kitHeading">Technical <em>Arsenal</em></h2>
+            <p class="shots-sub">The tools and technologies I use to build software.</p>
+          </div>
+
+          <div class="kit-grid">
+            <div class="kit-visual" data-reveal>
+              <div class="kit-bag-wrap">
+                <img
+                  src="kit-bag.jpg"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Vintage watercolor illustration of an open leather cricket kit bag holding a willow bat, batting pads, dark green helmet, gloves, red leather ball, cricket cap and folded jersey number 8"
+                />
+                <span class="kit-pin pin-bat" data-pin="lang" aria-hidden="true"></span>
+                <span class="kit-pin pin-pads" data-pin="cs" aria-hidden="true"></span>
+                <span class="kit-pin pin-helmet" data-pin="cloud" aria-hidden="true"></span>
+                <span class="kit-pin pin-gloves" data-pin="web" aria-hidden="true"></span>
+                <span class="kit-pin pin-ball" data-pin="tools" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="kit-cats">
+              <div class="kit-cat" data-kit="lang" tabindex="0" data-reveal>
+                <div class="kit-cat-head">
+                  <span class="kit-no">01 · Programming Languages</span>
+                  <small>Cricket bat</small>
+                </div>
+                <p>Java · SQL</p>
+              </div>
+              <div class="kit-cat" data-kit="cs" tabindex="0" data-reveal>
+                <div class="kit-cat-head">
+                  <span class="kit-no">02 · Computer Science Fundamentals</span>
+                  <small>Batting pads</small>
+                </div>
+                <p>Object-Oriented Programming · Database Management Systems · Data Structures &amp; Algorithms</p>
+              </div>
+              <div class="kit-cat" data-kit="cloud" tabindex="0" data-reveal>
+                <div class="kit-cat-head">
+                  <span class="kit-no">03 · Cloud &amp; Databases</span>
+                  <small>Helmet</small>
+                </div>
+                <p>AWS Lambda · Amazon S3 · API Gateway · Amazon SNS · DynamoDB · PostgreSQL</p>
+              </div>
+              <div class="kit-cat" data-kit="web" tabindex="0" data-reveal>
+                <div class="kit-cat-head">
+                  <span class="kit-no">04 · Web Development</span>
+                  <small>Gloves</small>
+                </div>
+                <p>HTML · CSS · REST APIs</p>
+              </div>
+              <div class="kit-cat" data-kit="tools" tabindex="0" data-reveal>
+                <div class="kit-cat-head">
+                  <span class="kit-no">05 · Development Tools</span>
+                  <small>Cricket ball</small>
+                </div>
+                <p>Git · GitHub · Postman</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. EDUCATION & TRAINING — THE ACADEMY -->
+      <section id="academy" class="h-sheet parchment academy-section" aria-labelledby="academyHeading">
+        <div class="h-inner">
+          <div class="kit-head" data-reveal>
+            <div class="h-eyebrow">The academy</div>
+            <h2 id="academyHeading">Education <em>&amp; Training</em></h2>
+          </div>
+
+          <div class="seam-timeline" id="academyTimeline">
+            <article class="tl-item" data-reveal>
+              <span class="tl-marker" aria-hidden="true"></span>
+              <div class="tl-term">Sep 2023 – May 2027 (Expected) · Formal Education</div>
+              <h3>Sri Sairam Engineering College</h3>
+              <p>B.E. in Electronics and Communication Engineering · Chennai</p>
+              <span class="tl-score">CGPA 8.27 / 10</span>
+            </article>
+            <article class="tl-item" data-reveal>
+              <span class="tl-marker is-training" aria-hidden="true"></span>
+              <div class="tl-term">Jan 2026 – May 2026 · Professional Training</div>
+              <h3>PwC Launchpad</h3>
+              <p>Cloud Engineering and Data Analysis · Consistent Crusader award</p>
+              <span class="tl-score">Certification</span>
+            </article>
+            <article class="tl-item" data-reveal>
+              <span class="tl-marker is-training" aria-hidden="true"></span>
+              <div class="tl-term">Jul 2023 – Sep 2023 · Certification</div>
+              <h3>Sun Java Certification</h3>
+              <p>Foundational Java programming certification</p>
+              <span class="tl-score">Certification</span>
+            </article>
+            <article class="tl-item" data-reveal>
+              <span class="tl-marker" aria-hidden="true"></span>
+              <div class="tl-term">Jun 2022 – Apr 2023 · Formal Education</div>
+              <h3>Gandhi Nagar Matriculation Higher Secondary School</h3>
+              <p>Class XII, Tamil Nadu State Board · Tiruvannamalai</p>
+              <span class="tl-score">85.83%</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. CONTACT — SUNSET PAVILION BOOKEND -->
+      <footer id="contact" class="sunset-footer" aria-labelledby="contactHeading">
+        <div class="sunset-bg" aria-hidden="true">
+          <img
+            src="pavilion-bg.jpg"
+            width="1344"
+            height="756"
+            loading="lazy"
+            decoding="async"
+            alt=""
+          />
+          <div class="sunset-shade"></div>
+        </div>
+        <div class="h-inner sunset-inner">
+          <div data-reveal>
+            <div class="h-eyebrow on-dark">Get in touch</div>
+            <h2 id="contactHeading" class="on-dark">Let’s Build the<br /><em>Next Innings.</em></h2>
+            <p class="sunset-sub">
+              I’m open to software development and cloud engineering opportunities. Let’s connect
+              and build something meaningful.
+            </p>
+            <div class="sunset-cta">
+              <a class="h-btn-light" href="mailto:theena2006@gmail.com">Get in touch →</a>
+              <a class="sunset-email" href="mailto:theena2006@gmail.com">theena2006@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="sunset-links">
+            <a href="https://www.linkedin.com/in/theena-thayalan-n-s-54266a294/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/Theenaaa" target="_blank" rel="noopener">GitHub</a>
+            <a href="Theena-Thayalan-Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+            <span class="sunset-loc">Chennai, India</span>
+            <a class="back-top" href="#pavilion">Back to the Pavilion ↑</a>
+          </div>
+
+          <div class="sunset-copy">
+            <div class="copy-mark">
+              <img src="mark.svg" width="24" height="24" alt="" />
+              <span>Theena Thayalan N S</span>
+            </div>
+            <span>© 2026 · The Pavilion</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- PROJECT CASE STUDY MODAL (MATCH PROGRAMME) -->
+    <dialog id="detail" class="case-dialog" aria-labelledby="caseTitle">
+      <div class="dialogHead">
+        <div class="dialogHead-left">
+          <span id="caseEyebrow">Match Programme</span>
+          <button type="button" id="backScorecard" class="back-btn">Back to Scorecard</button>
+        </div>
+        <button id="close" aria-label="Close project">
+          <svg class="icon"><use href="#exit" /></svg>
+        </button>
+      </div>
+      <div class="caseBody" id="caseContent"></div>
+    </dialog>
+
+    <!-- EXPERIENCE MATCH REPORT MODAL -->
+    <dialog id="experienceModal" class="case-dialog report-dialog" aria-labelledby="expTitle">
+      <div class="dialogHead">
+        <div class="dialogHead-left">
+          <span>Match Report · Professional Debut 2024</span>
+          <button type="button" id="closeExpBack" class="back-btn">Back to Dressing Room</button>
+        </div>
+        <button id="closeExp" aria-label="Close match report">
+          <svg class="icon"><use href="#exit" /></svg>
+        </button>
+      </div>
+      <div class="caseBody">
+        <div class="case-hero">
+          <div class="eyebrow report-eyebrow">Web Development Intern</div>
+          <h2 id="expTitle">Tech Octanet Services Pvt Ltd</h2>
+          <div class="stack">June 2024 – August 2024 · HTML5 · CSS3 · Flexbox</div>
+        </div>
+        <div class="case-two">
+          <section class="case-section">
+            <div class="case-sec-head"><span class="case-num">01</span><h3>The Opportunity</h3></div>
+            <p>
+              My first professional internship introduced me to real-world frontend collaboration,
+              giving me a structured environment to apply foundational web development skills on
+              practical interfaces.
+            </p>
+          </section>
+          <section class="case-section">
+            <div class="case-sec-head"><span class="case-num">02</span><h3>My Role</h3></div>
+            <p>
+              Serving as a Web Development Intern, I built semantic page structures, styled layouts
+              with CSS3 and Flexbox, and worked alongside the team to keep navigation and visual
+              hierarchy consistent across viewports.
+            </p>
+          </section>
+        </div>
+        <section class="case-section">
+          <div class="case-sec-head"><span class="case-num">03</span><h3>Innings Highlights</h3></div>
+          <ul class="showcase-list">
+            <li>Developed a responsive landing page and a to-do list interface using semantic HTML and CSS.</li>
+            <li>Implemented responsive layouts using CSS Flexbox for desktop and mobile devices.</li>
+            <li>Collaborated with the team to improve navigation and visual consistency.</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <div class="case-sec-head"><span class="case-num">04</span><h3>The Kit Used</h3></div>
+          <div class="xi-grid">
+            <div class="xi-item"><strong>HTML5</strong><span>Semantic document structure for landing page and task-list components.</span></div>
+            <div class="xi-item"><strong>CSS3</strong><span>Visual styling, spacing systems, and interface consistency.</span></div>
+            <div class="xi-item"><strong>Flexbox</strong><span>Adaptive navigation bars and responsive layouts across desktop and mobile.</span></div>
+          </div>
+        </section>
+        <section class="case-section">
+          <div class="case-sec-head"><span class="case-num">05</span><h3>Lessons from the Crease</h3></div>
+          <p>
+            The internship strengthened my discipline around writing clean semantic markup, thinking
+            responsively across screen sizes, and communicating clearly with teammates during design
+            and layout reviews.
+          </p>
+        </section>
+        <section class="case-section">
+          <div class="case-sec-head"><span class="case-num">06</span><h3>Match Archive</h3></div>
+          <p>
+            Verified internship details match the official résumé entry (June 2024 – August 2024).
+            No external certificate file is currently attached to this web bundle.
+          </p>
+        </section>
+      </div>
+    </dialog>
+  </body>
+</html>

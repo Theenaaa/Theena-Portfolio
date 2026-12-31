@@ -1,0 +1,12 @@
+{
+  "name": "theena-pavilion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Theena Thayalan N S — The Pavilion cricket portfolio",
+  "scripts": {
+    "start": "node tools/preview.mjs",
+    "dev": "node tools/preview.mjs",
+    "test": "node --check site/match.js && node tools/check.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

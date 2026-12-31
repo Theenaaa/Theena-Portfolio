@@ -1,0 +1,1020 @@
+/* =====================================================================
+   THE PAVILION — HERITAGE CRICKET DESIGN SYSTEM & UNIFIED SECTIONS
+   Loaded after pavilion.css to preserve hero playback & modals verbatim.
+   ===================================================================== */
+:root {
+  --midnight: #061b15;
+  --ink: #0d3428;
+  --emerald: #154936;
+  --milk: #f8f3e6;
+  --cream: #efe5cf;
+  --gold: #e2c995;
+  --gold-muted: #c5a46d;
+  --gold-line: rgba(197, 164, 109, 0.36);
+  --brick: #922f28;
+  --walnut: #38271d;
+  --charcoal: #23332c;
+}
+
+/* Global typography refinements — crisp, balanced, never oversized */
+h1 {
+  font-size: clamp(3rem, 6vw, 6.75rem);
+}
+.h-sheet h2,
+.sunset-footer h2 {
+  font-size: clamp(2.35rem, 4.4vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+  color: var(--ink);
+  margin: 0.2em 0 0;
+}
+.h-sheet h2.on-dark,
+.sunset-footer h2.on-dark {
+  color: var(--milk);
+}
+.h-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: clamp(22px, 6.5%, 96px);
+}
+.h-sheet {
+  position: relative;
+  padding-block: clamp(64px, 7.2vw, 114px);
+  overflow: hidden;
+}
+
+/* Rich subtle parchment texture for ALL light sections (never flat plain cream) */
+.parchment {
+  background-color: var(--milk);
+  background-image:
+    radial-gradient(ellipse 70% 55% at 15% 10%, rgba(239, 229, 207, 0.65), transparent 72%),
+    radial-gradient(ellipse 65% 55% at 88% 85%, rgba(239, 229, 207, 0.5), transparent 72%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(13, 52, 40, 0.012) 0 1px,
+      transparent 1px 120px
+    ),
+    url(grain.svg);
+  background-size: auto, auto, auto, 220px 220px;
+  color: var(--charcoal);
+}
+.parchment + .parchment {
+  border-top: 1px solid rgba(13, 52, 40, 0.14);
+}
+
+/* Shared editorial labels & buttons */
+.h-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font: normal 0.76rem/1.4 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brick);
+}
+.h-eyebrow::before {
+  content: "";
+  width: 2.8em;
+  height: 1px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.h-eyebrow.on-dark {
+  color: var(--gold);
+}
+.h-lead {
+  font-size: clamp(1.02rem, 1.18vw, 1.16rem);
+  line-height: 1.68;
+  max-width: 56ch;
+  color: var(--charcoal);
+  margin-top: 18px;
+}
+.h-lead strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.h-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 24px;
+}
+.h-text-link {
+  font: normal 0.82rem/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid rgba(13, 52, 40, 0.35);
+  padding-bottom: 4px;
+}
+.h-text-link:hover {
+  color: var(--brick);
+  border-bottom-color: var(--brick);
+}
+.h-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 1.5em;
+  border-radius: 3px;
+  background: var(--milk);
+  color: var(--midnight);
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+.h-btn-light:hover {
+  background: var(--gold);
+  transform: translateY(-2px);
+}
+.h-btn-outline {
+  min-height: 44px;
+  border-color: var(--ink);
+  font-size: 0.92rem;
+}
+
+/* =====================================================================
+   COMPACT STICKY CLUB NAVIGATION
+   ===================================================================== */
+.sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: rgba(6, 27, 21, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(197, 164, 109, 0.36);
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.32s var(--ease-cinema), opacity 0.28s var(--ease-cinema);
+}
+.sticky-nav.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.sticky-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 6.5%, 96px);
+  height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.sticky-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: italic 1.25rem var(--serif);
+  color: var(--milk);
+  margin-right: auto;
+  white-space: nowrap;
+}
+.sticky-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 34px);
+}
+.sticky-links a {
+  position: relative;
+  font: normal 0.86rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(248, 243, 230, 0.82);
+  padding: 6px 0;
+}
+.sticky-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--gold-muted);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s var(--ease-cinema);
+}
+.sticky-links a:hover,
+.sticky-links a.is-active {
+  color: var(--gold);
+}
+.sticky-links a.is-active::after,
+.sticky-links a:hover::after {
+  transform: scaleX(1);
+}
+.sticky-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(197, 164, 109, 0.56);
+  border-radius: 3px;
+  color: var(--gold);
+  font: 700 0.82rem DM, sans-serif;
+  white-space: nowrap;
+}
+.sticky-resume:hover {
+  background: rgba(197, 164, 109, 0.14);
+  border-color: var(--gold);
+}
+
+/* Full-screen wooden editorial mobile menu inside hero */
+@media (max-width: 820px) {
+  .sticky-links {
+    display: none;
+  }
+  nav#mainNav {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background:
+      repeating-linear-gradient(90deg, rgba(197, 164, 109, 0.04) 0 1px, transparent 1px 64px),
+      linear-gradient(160deg, #0d3428, #061b15 62%, #24170f);
+    display: grid;
+    align-content: center;
+    padding: 40px 10vw;
+    gap: 0;
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.36s var(--ease-cinema), opacity 0.28s var(--ease-cinema), visibility 0.32s;
+  }
+  nav#mainNav.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  nav#mainNav a {
+    font: italic clamp(1.9rem, 8vw, 2.8rem) / 1.25 var(--serif);
+    color: var(--milk);
+    padding: 12px 0;
+    border-top: 1px solid rgba(197, 164, 109, 0.22);
+  }
+  nav#mainNav a:last-child {
+    border-bottom: 1px solid rgba(197, 164, 109, 0.22);
+  }
+  header .mobileMenu {
+    position: relative;
+    z-index: 65;
+  }
+}
+
+/* =====================================================================
+   02. PLAYER PROFILE — ILLUSTRATED VINTAGE CRICKET ANNUAL
+   ===================================================================== */
+.annual-section {
+  min-height: clamp(560px, 68vw, 760px);
+  display: flex;
+  align-items: center;
+}
+.annual-art {
+  position: absolute;
+  inset: 0 0 0 30%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.annual-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  mix-blend-mode: multiply;
+  filter: contrast(1.03) brightness(1.02);
+  opacity: 0.94;
+}
+.annual-fade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--milk) 0%, rgba(248, 243, 230, 0.88) 22%, rgba(248, 243, 230, 0.16) 50%, transparent 72%),
+    linear-gradient(180deg, rgba(248, 243, 230, 0.65), transparent 16%, transparent 86%, rgba(248, 243, 230, 0.72));
+}
+.profile-annual-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 48%) 1fr;
+  align-items: center;
+}
+.profile-copy h2 {
+  margin-bottom: 8px;
+}
+.annual-record {
+  margin: 28px 0 0;
+  border-top: 1.5px solid var(--ink);
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 470px;
+}
+.annual-record > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 2px;
+  border-bottom: 1px solid rgba(13, 52, 40, 0.18);
+}
+.annual-record dt {
+  font: normal 0.74rem/1.3 var(--mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--brick);
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: block;
+}
+.annual-record dd {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: right;
+}
+.annual-record dd.jersey-num {
+  font: italic 1.85rem/0.9 var(--serif);
+  color: var(--ink);
+}
+.seam-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 470px;
+  height: 16px;
+  margin-top: -8px;
+}
+.seam-line {
+  flex: 1;
+  height: 1px;
+  background: var(--brick);
+  opacity: 0.35;
+}
+.seam-ball {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d4554d, var(--brick) 60%, #4e110d);
+  box-shadow: 0 2px 6px rgba(146, 47, 40, 0.35);
+  margin-left: -2px;
+}
+.profile-mobile-art {
+  display: none;
+  margin: 28px 0 0;
+}
+
+/* =====================================================================
+   03. MY DEBUT INNINGS — FULL-WIDTH DARK DRESSING ROOM
+   ===================================================================== */
+.room-section {
+  background: var(--midnight);
+  color: var(--milk);
+  border-top: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--gold-line);
+  min-height: clamp(580px, 52vw, 720px);
+  display: flex;
+  align-items: center;
+}
+.room-full-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.room-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+.room-bg-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6, 27, 21, 0.14) 0%, rgba(6, 27, 21, 0.38) 38%, rgba(6, 27, 21, 0.88) 54%, #061b15 80%),
+    linear-gradient(180deg, rgba(6, 27, 21, 0.56), transparent 18%, transparent 82%, rgba(6, 27, 21, 0.72));
+}
+.room-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 54%);
+  gap: clamp(28px, 4.5vw, 68px);
+  align-items: end;
+}
+.locker-space {
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  min-height: clamp(320px, 34vw, 440px);
+}
+.locker-mobile-crop {
+  display: none;
+}
+/* Compact engraved brass nameplate mounted visually on the dark walnut locker */
+.locker-plate {
+  position: relative;
+  overflow: hidden;
+  display: inline-grid;
+  gap: 2px;
+  padding: 9px 18px;
+  background: linear-gradient(135deg, #b89151, #e2c995 50%, #9b773c);
+  color: #1f140a;
+  border: 1px solid #f0d79e;
+  outline: 1px solid rgba(56, 39, 29, 0.65);
+  outline-offset: -3px;
+  border-radius: 2px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+.locker-plate strong {
+  font: 700 0.74rem/1.3 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.locker-plate span {
+  font: italic 0.92rem/1.25 var(--serif);
+}
+.room-copy h2 {
+  margin-bottom: 22px;
+}
+.room-role {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(197, 164, 109, 0.36);
+}
+.room-role h3 {
+  font-size: clamp(1.5rem, 2.2vw, 2.15rem);
+  color: var(--milk);
+  letter-spacing: -0.03em;
+}
+.room-org {
+  color: var(--gold);
+  font-weight: 700;
+  margin-top: 4px;
+  font-size: 1rem;
+}
+.room-date {
+  font: normal 0.76rem/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(248, 243, 230, 0.78);
+  white-space: nowrap;
+  padding-top: 0.35em;
+}
+.room-lead {
+  margin-top: 16px;
+  font-size: clamp(0.98rem, 1.12vw, 1.1rem);
+  line-height: 1.64;
+  max-width: 56ch;
+  color: rgba(248, 243, 230, 0.9);
+}
+.room-sub {
+  margin: 22px 0 10px;
+  font: normal 0.74rem/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.room-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.room-list li {
+  position: relative;
+  padding: 8px 0 8px 18px;
+  font-size: 0.98rem;
+  line-height: 1.54;
+  color: rgba(248, 243, 230, 0.88);
+  border-bottom: 1px solid rgba(248, 243, 230, 0.12);
+}
+.room-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.12em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brick);
+}
+.room-actions {
+  margin-top: 26px;
+}
+
+/* =====================================================================
+   04. SIGNATURE SHOTS — ARCHITECTURAL STADIUM MODEL
+   ===================================================================== */
+.shots-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(13, 52, 40, 0.22);
+  margin-bottom: clamp(30px, 4vw, 52px);
+}
+.shots-sub {
+  margin-top: 10px;
+  font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+  color: var(--charcoal);
+  max-width: 50ch;
+}
+.model-wrap {
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+  margin-bottom: clamp(44px, 5.5vw, 78px);
+}
+.model-tilt {
+  position: relative;
+  border-radius: 4px;
+  overflow: visible;
+}
+.stadium-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: contrast(1.03);
+  -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, black 76%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, black 76%, transparent 100%);
+}
+.stadium-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* Resting trajectory lines stay whisper-subtle until hovered/focused */
+.stadium-overlay .ww-shot .shot-arc {
+  stroke-dasharray: 9 11;
+  opacity: 0.34;
+}
+.stadium-overlay .ww-shot .shot-ring,
+.stadium-overlay .ww-shot .shot-ball,
+.stadium-overlay .ww-shot .shot-dot {
+  opacity: 0;
+}
+.stadium-overlay .ww-shot:hover .shot-arc,
+.stadium-overlay .ww-shot:focus-visible .shot-arc,
+.stadium-overlay .ww-shot.is-highlighted .shot-arc {
+  stroke-dasharray: none;
+  opacity: 0.96;
+  stroke-width: 5;
+}
+.stadium-overlay .ww-shot:hover .shot-ring,
+.stadium-overlay .ww-shot:focus-visible .shot-ring,
+.stadium-overlay .ww-shot.is-highlighted .shot-ring,
+.stadium-overlay .ww-shot:hover .shot-dot,
+.stadium-overlay .ww-shot:focus-visible .shot-dot,
+.stadium-overlay .ww-shot.is-highlighted .shot-dot,
+.stadium-overlay .ww-shot:hover .shot-ball,
+.stadium-overlay .ww-shot:focus-visible .shot-ball,
+.stadium-overlay .ww-shot.is-highlighted .shot-ball {
+  opacity: 1;
+}
+.wagon-caption {
+  text-align: center;
+  margin-top: 8px;
+  font: normal 0.72rem/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(13, 52, 40, 0.65);
+}
+.h-scorebook {
+  background: var(--cream);
+  border: 1px solid rgba(13, 52, 40, 0.24);
+  border-top: 3px solid var(--ink);
+  box-shadow: 0 18px 42px rgba(13, 52, 40, 0.08);
+}
+.row-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.row-dot.gold {
+  background: var(--gold-muted);
+}
+.row-dot.red {
+  background: var(--brick);
+}
+.h-showcases {
+  display: grid;
+  gap: clamp(42px, 5.5vw, 72px);
+}
+.h-showcases .showcase {
+  padding-top: clamp(34px, 4vw, 56px);
+}
+.tech-list.compact {
+  margin-top: 18px;
+}
+
+/* =====================================================================
+   05. CAREER HIGHLIGHTS — WALNUT & EMERALD HONOURS ROOM
+   ===================================================================== */
+.honours-room {
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 72px),
+    radial-gradient(ellipse 68% 58% at 50% 0%, rgba(197, 164, 109, 0.16), transparent 62%),
+    linear-gradient(180deg, #09241c, #061b15 58%, #10261e);
+  color: var(--milk);
+  border-top: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--gold-line);
+}
+.honours-board {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(30px, 4.5vw, 62px);
+  background:
+    linear-gradient(160deg, rgba(56, 39, 29, 0.56), rgba(13, 52, 40, 0.34) 42%, rgba(6, 27, 21, 0.72));
+  border: 1px solid rgba(197, 164, 109, 0.45);
+  outline: 1px solid rgba(197, 164, 109, 0.18);
+  outline-offset: 8px;
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.45);
+}
+.board-lamp {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  width: 68%;
+  height: 180px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(226, 201, 149, 0.18), transparent 72%);
+  pointer-events: none;
+  animation: lampBreathe 10s ease-in-out infinite alternate;
+}
+@keyframes lampBreathe {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.board-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: clamp(26px, 3.6vw, 42px);
+}
+.board-head img {
+  opacity: 0.9;
+}
+
+/* =====================================================================
+   06. TECHNICAL ARSENAL — THE KIT BAG
+   ===================================================================== */
+.kit-head {
+  margin-bottom: clamp(30px, 4vw, 48px);
+}
+.kit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+  gap: clamp(30px, 5vw, 72px);
+  align-items: center;
+}
+.kit-bag-wrap {
+  position: relative;
+}
+.kit-bag-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: contrast(1.03);
+  -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, black 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, black 78%, transparent 100%);
+}
+.kit-pin {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--brick);
+  background: rgba(226, 201, 149, 0.45);
+  box-shadow: 0 0 0 8px rgba(197, 164, 109, 0.25);
+  transform: translate(-50%, -50%) scale(0.75);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-cinema), transform 0.32s var(--ease-spring);
+}
+.kit-pin.is-lit {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+.pin-bat { left: 81%; top: 44%; }
+.pin-pads { left: 28%; top: 46%; }
+.pin-helmet { left: 19%; top: 69%; }
+.pin-gloves { left: 38%; top: 75%; }
+.pin-ball { left: 55%; top: 87%; }
+
+.kit-cats {
+  border-top: 1.5px solid var(--ink);
+}
+.kit-cat {
+  padding: clamp(16px, 2vw, 22px) 10px;
+  border-bottom: 1px solid rgba(13, 52, 40, 0.18);
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.25s, border-color 0.25s, padding-left 0.25s;
+}
+.kit-cat:hover,
+.kit-cat:focus-visible,
+.kit-cat.is-active {
+  background: rgba(239, 229, 207, 0.52);
+  border-left-color: var(--gold-muted);
+  padding-left: 16px;
+  outline: none;
+}
+.kit-cat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.kit-no {
+  font: normal 0.76rem/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brick);
+}
+.kit-cat-head small {
+  font: italic 0.92rem var(--serif);
+  color: rgba(13, 52, 40, 0.65);
+}
+.kit-cat p {
+  font-size: clamp(1rem, 1.18vw, 1.14rem);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* =====================================================================
+   07. EDUCATION & TRAINING — THE ACADEMY SEAM TIMELINE
+   ===================================================================== */
+.academy-section {
+  background-color: var(--cream);
+}
+.seam-timeline {
+  position: relative;
+  padding-left: 38px;
+  max-width: 880px;
+}
+.seam-timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--brick) 0 6px,
+    rgba(197, 164, 109, 0.55) 6px 11px
+  );
+  transform-origin: top;
+  transform: scaleY(var(--seam-draw, 1));
+  transition: transform 0.25s linear;
+}
+.tl-item {
+  position: relative;
+  padding: 0 0 clamp(28px, 3.6vw, 42px);
+  border-bottom: 1px solid rgba(13, 52, 40, 0.16);
+  margin-bottom: clamp(22px, 2.8vw, 30px);
+}
+.tl-item:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.tl-marker {
+  position: absolute;
+  left: -35px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold-muted);
+  border: 2px solid var(--cream);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.tl-marker.is-training {
+  background: var(--brick);
+}
+.tl-term {
+  font: normal 0.75rem/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brick);
+  margin-bottom: 6px;
+}
+.tl-item h3 {
+  font-size: clamp(1.4rem, 2.1vw, 1.95rem);
+  color: var(--ink);
+  letter-spacing: -0.028em;
+}
+.tl-item p {
+  margin-top: 5px;
+  color: var(--charcoal);
+  font-size: 1rem;
+}
+.tl-score {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border: 1px solid rgba(13, 52, 40, 0.28);
+  font: normal 0.76rem/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* =====================================================================
+   08. CONTACT — SUNSET PAVILION BOOKEND
+   ===================================================================== */
+.sunset-footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--midnight);
+  color: var(--milk);
+  padding-block: clamp(78px, 9vw, 132px) clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--gold-line);
+}
+.sunset-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sunset-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  filter: blur(2px) brightness(0.68) saturate(1.06);
+  transform: scale(1.04);
+}
+.sunset-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6, 27, 21, 0.94) 0%, rgba(6, 27, 21, 0.82) 52%, rgba(6, 27, 21, 0.56) 100%),
+    linear-gradient(180deg, rgba(6, 27, 21, 0.65), transparent 28%, rgba(6, 27, 21, 0.92));
+}
+.sunset-inner {
+  display: grid;
+  gap: clamp(34px, 4.5vw, 56px);
+}
+.sunset-sub {
+  margin-top: 18px;
+  max-width: 48ch;
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.6;
+  color: rgba(248, 243, 230, 0.86);
+}
+.sunset-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+.sunset-email {
+  font: italic clamp(1.15rem, 1.8vw, 1.6rem) var(--serif);
+  color: var(--gold);
+  border-bottom: 1px solid rgba(197, 164, 109, 0.45);
+  padding-bottom: 4px;
+}
+.sunset-email:hover {
+  color: var(--milk);
+  border-bottom-color: var(--milk);
+}
+.sunset-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 30px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(248, 243, 230, 0.22);
+  font: normal 0.82rem/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sunset-links a:hover {
+  color: var(--gold);
+}
+.sunset-loc {
+  color: rgba(248, 243, 230, 0.62);
+}
+.back-top {
+  margin-left: auto;
+  color: var(--gold);
+}
+.sunset-copy {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font: normal 0.76rem/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  color: rgba(248, 243, 230, 0.62);
+}
+.copy-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--milk);
+}
+
+/* =====================================================================
+   RESPONSIVE BREAKPOINTS (375 / 390 / 430 / 768 / 1024 / 1366 / 1920)
+   ===================================================================== */
+@media (max-width: 1024px) {
+  .annual-art {
+    inset: 0 0 0 42%;
+  }
+  .model-wrap,
+  .kit-grid {
+    grid-template-columns: 1fr;
+  }
+  .room-grid {
+    grid-template-columns: minmax(0, 40%) minmax(0, 60%);
+  }
+}
+@media (max-width: 820px) {
+  .annual-art {
+    display: none;
+  }
+  .profile-annual-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-mobile-art {
+    display: block;
+  }
+  .profile-mobile-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
+  }
+  .room-full-bg {
+    display: none;
+  }
+  .room-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .locker-space {
+    min-height: auto;
+    gap: 14px;
+  }
+  .locker-mobile-crop {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 3px;
+    border: 1px solid var(--gold-line);
+  }
+  .locker-mobile-crop img {
+    display: block;
+    width: 175%;
+    max-width: none;
+    height: auto;
+  }
+  .room-role {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .shots-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .back-top {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board-lamp,
+  .seam-timeline::before {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  .dust-motes i {
+    animation: none !important;
+  }
+}
