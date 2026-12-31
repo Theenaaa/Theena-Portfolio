@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#061b15" />
+    <title>Invoice Risk Management System | Theena Thayalan N S</title>
+    <meta
+      name="description"
+      content="Case study: Serverless invoice risk assessment pipeline built with AWS Lambda, Amazon S3, Tesseract.js, Amazon DynamoDB, API Gateway and Amazon SNS."
+    />
+    <link rel="canonical" href="https://theena-portfolio-site.vercel.app/projects/invoice-risk-management" />
+    <meta property="og:title" content="Invoice Risk Management System | Theena Thayalan N S" />
+    <meta property="og:description" content="Serverless AWS invoice processing, OCR extraction, risk scoring and automated reviewer alerts." />
+    <meta property="og:image" content="https://theena-portfolio-site.vercel.app/drive.jpg" />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../../pavilion.css" />
+    <link rel="stylesheet" href="../../heritage.css" />
+    <style>
+      body { background: #f8f3e6; color: #23332c; }
+      .cs-progress { position: fixed; top: 0; left: 0; height: 3px; background: #c5a46d; width: 0%; z-index: 60; transition: width 0.08s linear; }
+      .cs-bar { position: sticky; top: 0; left: 0; right: 0; height: auto; z-index: 40; background: rgba(6,27,21,.96); border-bottom: 1px solid rgba(197,164,109,.4); padding: 14px clamp(20px, 6vw, 72px); display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .cs-bar a { color: #e2c995; font: normal 0.78rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+      .cs-bar a:hover { color: #f8f3e6; }
+      .cs-wrap { max-width: 980px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 40px) 84px; }
+      .cs-hero { padding-bottom: 28px; border-bottom: 1.5px solid #0d3428; }
+      .cs-hero h1 { font-size: clamp(2.2rem, 4.8vw, 3.8rem); color: #0d3428; text-shadow: none; margin: 12px 0 10px; }
+      .cs-hero p { font-size: 1.12rem; line-height: 1.62; max-width: 62ch; color: #23332c; }
+      .cs-sec { padding: 30px 0; border-bottom: 1px solid rgba(13,52,40,.18); }
+      .cs-sec:last-of-type { border-bottom: 0; }
+      .cs-sec h2 { font-size: clamp(1.5rem, 2.5vw, 2.1rem); color: #0d3428; margin: 6px 0 12px; }
+      .cs-sec p, .cs-sec li { font-size: 1rem; line-height: 1.68; max-width: 68ch; color: #23332c; }
+      .cs-label { font: normal 0.74rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #922f28; }
+      .cs-list { list-style: disc; padding-left: 20px; display: grid; gap: 6px; margin-top: 8px; }
+      .cs-next { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px; border-top: 1.5px solid #0d3428; margin-top: 16px; }
+      .cs-demo-note { font: normal 0.74rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: #922f28; margin-bottom: 10px; }
+      .arch-io { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; font-size: 0.85rem; }
+      .arch-io strong { display: block; color: #e2c995; font: normal 0.68rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; }
+      @media (max-width: 680px) { .arch-io { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="cs-progress" id="csProgress" aria-hidden="true"></div>
+    <header class="cs-bar">
+      <a href="../../#projects">← Back to Projects</a>
+      <a href="../../Theena-Thayalan-Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    </header>
+    <main class="cs-wrap">
+      <div class="cs-hero">
+        <div class="cs-label">Innings 01 · Lofted Drive · Serverless Cloud Application</div>
+        <h1>Invoice Risk Management System</h1>
+        <p>
+          I built a serverless invoice processing application that extracts information from uploaded
+          invoices, calculates risk scores and alerts reviewers when an invoice requires attention.
+        </p>
+      </div>
+
+      <section class="cs-sec">
+        <div class="cs-label">01 · Project Overview &amp; 02 · The Challenge</div>
+        <h2>Automating invoice risk checks</h2>
+        <p>
+          Manual invoice verification makes it easy to miss mismatched supplier names or unusual
+          amounts before approval. This project automates extraction and risk flagging so reviewers
+          can focus immediately on invoices that require attention.
+        </p>
+      </section>
+
+      <section class="cs-sec">
+        <div class="cs-label">03 · My Contribution</div>
+        <h2>End-to-end serverless workflow</h2>
+        <p>
+          I built the pipeline from upload to reviewer decision: Amazon S3 ingestion, AWS Lambda
+          processing with Tesseract.js OCR and risk calculation, Amazon DynamoDB persistence for
+          extracted data, risk scores and decisions, Amazon SNS email notifications for flagged
+          invoices, and REST APIs through API Gateway for the review dashboard.
+        </p>
+      </section>
+
+      <section class="cs-sec">
+        <div class="cs-label">04 · The Game Plan · Technical Architecture</div>
+        <h2>Interactive serverless workflow</h2>
+        <div class="arch-box">
+          <div class="arch-controls">
+            <button type="button" id="pPlay" class="is-active">Play Workflow</button>
+            <button type="button" id="pPause">Pause</button>
+            <button type="button" id="pReset">Restart</button>
+          </div>
+          <div class="arch-scroll">
+            <svg class="arch-svg" viewBox="0 0 740 230" role="img" aria-label="Invoice Risk Management AWS architecture">
+              <path d="M98,68 L138,68 M228,68 L268,68 M358,68 L398,68 M488,68 L528,68 M618,68 L646,68 M573,94 L573,152 M313,178 L313,94 M228,178 L268,178" fill="none" stroke="rgba(212,175,115,0.55)" stroke-width="1.6" stroke-dasharray="4 4" />
+              <g class="arch-node is-active" data-n="0" tabindex="0" role="button"><rect x="12" y="42" width="86" height="52" rx="3" /><text x="55" y="71">Upload</text></g>
+              <g class="arch-node" data-n="1" tabindex="0" role="button"><rect x="138" y="42" width="90" height="52" rx="3" /><text x="183" y="71">Amazon S3</text></g>
+              <g class="arch-node" data-n="2" tabindex="0" role="button"><rect x="268" y="42" width="90" height="52" rx="3" /><text x="313" y="71">AWS Lambda</text></g>
+              <g class="arch-node" data-n="3" tabindex="0" role="button"><rect x="398" y="42" width="90" height="52" rx="3" /><text x="443" y="71">Tesseract OCR</text></g>
+              <g class="arch-node" data-n="4" tabindex="0" role="button"><rect x="528" y="42" width="90" height="52" rx="3" /><text x="573" y="71">Risk Score</text></g>
+              <g class="arch-node" data-n="5" tabindex="0" role="button"><rect x="646" y="42" width="84" height="52" rx="3" /><text x="688" y="71">DynamoDB</text></g>
+              <g class="arch-node" data-n="6" tabindex="0" role="button"><rect x="528" y="152" width="90" height="52" rx="3" /><text x="573" y="181">Amazon SNS</text></g>
+              <g class="arch-node" data-n="7" tabindex="0" role="button"><rect x="268" y="152" width="90" height="52" rx="3" /><text x="313" y="181">API Gateway</text></g>
+              <g class="arch-node" data-n="8" tabindex="0" role="button"><rect x="138" y="152" width="90" height="52" rx="3" /><text x="183" y="181">Dashboard</text></g>
+              <circle id="pBall" class="arch-ball" cx="55" cy="50" r="6" fill="#922f28" stroke="#f8f3e6" stroke-width="1.2" />
+            </svg>
+          </div>
+          <div class="arch-detail">
+            <small id="pStage">Stage 1 · Upload</small>
+            <p id="pDesc"></p>
+            <div class="arch-io">
+              <div><strong>Input</strong><span id="pIn"></span></div>
+              <div><strong>Processing</strong><span id="pProc"></span></div>
+              <div><strong>Output</strong><span id="pOut"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <div class="cs-label">05 · Third Umpire Review · Interactive Demonstration</div>
+        <h2>Simulated invoice review console</h2>
+        <div class="cs-demo-note">Sample data · All decisions stay local in your browser</div>
+        <div class="laptop-mock">
+          <div class="laptop-bar">
+            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="win-title">Invoice Risk Console · Sample data</span>
+          </div>
+          <div class="laptop-screen">
+            <div class="app-tabs">
+              <button type="button" class="app-tab is-active" data-si="0">INV-042 · Flagged</button>
+              <button type="button" class="app-tab" data-si="1">INV-039 · Cleared</button>
+            </div>
+            <div class="inv-top">
+              <div><small>Extracted Supplier</small><strong id="sVendor">Apex Supplies Pvt Ltd</strong></div>
+              <span class="risk-pill is-high" id="sRisk">High Risk</span>
+            </div>
+            <div class="inv-grid">
+              <div><small>Invoice No.</small><span id="sNum">INV-042</span></div>
+              <div><small>Amount</small><span id="sAmt">₹48,500</span></div>
+              <div><small>OCR</small><span>Tesseract.js · Parsed</span></div>
+              <div><small>Notification</small><span id="sAlert">Amazon SNS email sent</span></div>
+            </div>
+            <p class="inv-note" id="sNote">Risk factor: supplier name differs from the approved purchase order.</p>
+            <div class="inv-actions">
+              <button type="button" class="mock-btn primary" data-sd="approve">Approve</button>
+              <button type="button" class="mock-btn danger" data-sd="reject">Reject</button>
+              <button type="button" class="mock-btn" id="sReset">Reset</button>
+              <span class="inv-status" id="sStatus" role="status"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <div class="cs-label">06 · Technology Stack</div>
+        <h2>Playing XI</h2>
+        <div class="xi-grid">
+          <div class="xi-item"><strong>AWS Lambda</strong><span>Performs invoice processing, OCR orchestration, risk calculation and API handling.</span></div>
+          <div class="xi-item"><strong>Amazon S3</strong><span>Stores uploaded invoice files and triggers serverless processing events.</span></div>
+          <div class="xi-item"><strong>Amazon DynamoDB</strong><span>Stores extracted information, calculated risk scores and reviewer decisions.</span></div>
+          <div class="xi-item"><strong>API Gateway</strong><span>Exposes REST API endpoints connecting the reviewer dashboard to Lambda.</span></div>
+          <div class="xi-item"><strong>Amazon SNS</strong><span>Delivers automated email notification alerts for high-risk invoices.</span></div>
+          <div class="xi-item"><strong>Tesseract.js</strong><span>Extracts text fields from uploaded invoice files during Lambda processing.</span></div>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <div class="cs-label">07 · Match Result &amp; Learnings</div>
+        <h2>Functional outcomes</h2>
+        <p>
+          Delivered a working event-driven AWS pipeline connecting file upload, OCR parsing, risk
+          scoring, DynamoDB persistence, SNS reviewer alerts and REST API review decisions without
+          maintaining persistent servers.
+        </p>
+      </section>
+
+      <div class="cs-next">
+        <a class="outline" href="../../#projects">← Back to Projects</a>
+        <a class="solid-ink" href="../sahayatri">Next Innings: SahaYatri →</a>
+      </div>
+    </main>
+    <script>
+      const nodes = [
+        ["Upload", 55, 50, "User selects an invoice file.", "Client submits document for review.", "File payload sent to S3."],
+        ["Amazon S3", 183, 50, "Raw uploaded invoice file.", "Stores object and emits event trigger.", "Triggers AWS Lambda processing."],
+        ["AWS Lambda", 313, 50, "S3 event or API Gateway request.", "Orchestrates OCR, risk calculation and DB updates.", "Processed data, score and decision."],
+        ["Tesseract OCR", 443, 50, "Invoice image inside Lambda.", "Extracts text such as supplier and amount.", "Structured raw text fields."],
+        ["Risk Score", 573, 50, "Extracted invoice fields.", "Lambda compares values and calculates risk score.", "Risk classification (Low / High)."],
+        ["DynamoDB", 688, 50, "Parsed fields, score and decision.", "Persists record keyed by invoice ID.", "Queryable history for dashboard."],
+        ["Amazon SNS", 573, 152, "High-risk flag from Lambda.", "Publishes alert message to topic.", "Delivers notification email to reviewer."],
+        ["API Gateway", 313, 152, "HTTP REST requests from dashboard.", "Routes and validates API calls to Lambda.", "JSON responses to dashboard."],
+        ["Dashboard", 183, 152, "Invoice list and risk data.", "Reviewer inspects factors and approves/rejects.", "Decision sent back via API Gateway."]
+      ];
+      let idx = 0, timer = 0;
+      const ball = document.getElementById("pBall");
+      const gNodes = Array.from(document.querySelectorAll(".arch-node"));
+      function show(i) {
+        idx = i;
+        const [name, cx, cy, inp, proc, out] = nodes[i];
+        gNodes.forEach((g, k) => g.classList.toggle("is-active", k === i));
+        ball.setAttribute("cx", cx); ball.setAttribute("cy", cy);
+        document.getElementById("pStage").textContent = "Stage " + (i + 1) + " of " + nodes.length + " · " + name;
+        document.getElementById("pDesc").textContent = proc;
+        document.getElementById("pIn").textContent = inp;
+        document.getElementById("pProc").textContent = proc;
+        document.getElementById("pOut").textContent = out;
+      }
+      function play() { clearInterval(timer); document.getElementById("pPlay").classList.add("is-active"); document.getElementById("pPause").classList.remove("is-active"); timer = setInterval(() => show((idx + 1) % nodes.length), 1600); }
+      function pause() { clearInterval(timer); timer = 0; document.getElementById("pPlay").classList.remove("is-active"); document.getElementById("pPause").classList.add("is-active"); }
+      document.getElementById("pPlay").onclick = play;
+      document.getElementById("pPause").onclick = pause;
+      document.getElementById("pReset").onclick = () => { show(0); play(); };
+      gNodes.forEach((g, i) => g.addEventListener("click", () => { pause(); show(i); }));
+      show(0); if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) play();
+
+      const invs = [
+        ["Apex Supplies Pvt Ltd", "High Risk", "is-high", "INV-042", "₹48,500", "Amazon SNS email sent", "Risk factor: supplier name differs from the approved purchase order."],
+        ["Kaveri Office Goods", "Low Risk", "is-clear", "INV-039", "₹12,400", "No alert required", "All extracted invoice fields match the approved purchase order."]
+      ];
+      document.querySelectorAll("[data-si]").forEach(t => t.onclick = () => {
+        const d = invs[+t.dataset.si];
+        document.querySelectorAll("[data-si]").forEach(x => x.classList.toggle("is-active", x === t));
+        document.getElementById("sVendor").textContent = d[0];
+        const r = document.getElementById("sRisk"); r.textContent = d[1]; r.className = "risk-pill " + d[2];
+        document.getElementById("sNum").textContent = d[3]; document.getElementById("sAmt").textContent = d[4];
+        document.getElementById("sAlert").textContent = d[5]; document.getElementById("sNote").textContent = d[6];
+        document.getElementById("sStatus").textContent = "";
+      });
+      document.querySelectorAll("[data-sd]").forEach(b => b.onclick = () => {
+        document.getElementById("sStatus").textContent = b.dataset.sd === "approve" ? "APPROVED (sample decision stored locally)" : "REJECTED (sample decision stored locally)";
+      });
+      document.getElementById("sReset").onclick = () => { document.getElementById("sStatus").textContent = ""; };
+      window.addEventListener("scroll", () => {
+        const h = document.documentElement;
+        document.getElementById("csProgress").style.width = ((h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100).toFixed(1) + "%";
+      }, { passive: true });
+    </script>
+  </body>
+</html>

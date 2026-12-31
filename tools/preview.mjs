@@ -26,9 +26,14 @@ export function makeServer() {
     try {
       let path = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
       if (path === "/") path = "/index.html";
-      const file = await realpath(resolve(base, "." + path));
+      let file = await realpath(resolve(base, "." + path));
       if (!file.startsWith(base + sep)) return end(404);
-      const info = await stat(file);
+      let info = await stat(file);
+      if (info.isDirectory()) {
+        file = await realpath(resolve(file, "index.html"));
+        if (!file.startsWith(base + sep)) return end(404);
+        info = await stat(file);
+      }
       if (!info.isFile()) return end(404);
       const size = info.size;
       const headers = {

@@ -310,6 +310,35 @@ kitCats.forEach((cat) => {
   });
 });
 
+// Dynamic copyright year & Copy Email interaction
+const copyYearEl = $("#copyYear");
+if (copyYearEl) copyYearEl.textContent = "© " + new Date().getFullYear() + " · The Pavilion";
+
+const copyEmailBtn = $("#copyEmail");
+if (copyEmailBtn) {
+  copyEmailBtn.addEventListener("click", async () => {
+    const email = copyEmailBtn.dataset.email || "theena2006@gmail.com";
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = email;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.append(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    copyEmailBtn.textContent = "Copied ✓";
+    copyEmailBtn.classList.add("is-copied");
+    setTimeout(() => {
+      copyEmailBtn.textContent = "Copy email";
+      copyEmailBtn.classList.remove("is-copied");
+    }, 2200);
+  });
+}
+
 // =====================================================================
 // THE DEBUT CAP — MATCH REPORT DIALOG
 // =====================================================================

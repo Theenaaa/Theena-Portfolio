@@ -1007,6 +1007,147 @@ h1 {
     margin-left: 0;
   }
 }
+/* Hero refined primary/secondary CTAs, socials & availability */
+.hero-actions {
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.hero-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: clamp(50px, 6vh, 62px);
+  padding: 0 1.4em;
+  border: 1px solid rgba(226, 201, 149, 0.56);
+  border-radius: 3px;
+  background: rgba(6, 27, 21, 0.45);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+.hero-play:hover {
+  background: rgba(13, 52, 40, 0.85);
+  border-color: var(--gold);
+  color: var(--milk);
+  transform: translateY(-2px);
+}
+.hero-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.hero-avail {
+  font: normal 0.74rem/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(226, 201, 149, 0.88);
+}
+.hero-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-socials a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 201, 149, 0.36);
+  color: var(--milk);
+  background: rgba(6, 27, 21, 0.35);
+}
+.hero-socials a:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* Kit Bag "Used in" cross-links */
+.used-in {
+  display: inline-block;
+  margin-top: 6px;
+  font: normal 0.74rem/1.3 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--brick);
+  border-bottom: 1px solid rgba(146, 47, 40, 0.35);
+  padding-bottom: 1px;
+  opacity: 0.85;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.kit-cat:hover .used-in,
+.kit-cat:focus-visible .used-in,
+.used-in:hover {
+  opacity: 1;
+  border-bottom-color: var(--brick);
+}
+
+/* Academy 55/45 split with architectural ink illustration */
+.academy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.academy-art {
+  margin: 0;
+}
+.academy-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: brightness(1.06) contrast(1.08);
+  -webkit-mask-image: radial-gradient(ellipse 84% 80% at 50% 50%, black 56%, transparent 96%);
+  mask-image: radial-gradient(ellipse 84% 80% at 50% 50%, black 56%, transparent 96%);
+}
+
+/* Contact Copy Email button */
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 1.25em;
+  border: 1px solid rgba(226, 201, 149, 0.56);
+  border-radius: 3px;
+  background: rgba(6, 27, 21, 0.45);
+  color: var(--gold);
+  font: normal 0.78rem/1.3 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.copy-email-btn:hover {
+  background: rgba(197, 164, 109, 0.18);
+  border-color: var(--gold);
+}
+.copy-email-btn.is-copied {
+  background: var(--emerald);
+  border-color: var(--gold);
+  color: var(--milk);
+}
+
+/* Sticky nav compact link sizing for 7 items */
+.sticky-links {
+  gap: clamp(12px, 1.8vw, 26px);
+}
+.sticky-links a {
+  font-size: 0.76rem;
+}
+
+@media (max-width: 960px) {
+  .academy-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .sticky-links a {
+    font-size: 0.7rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .board-lamp,
   .seam-timeline::before {

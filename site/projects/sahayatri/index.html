@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#061b15" />
+    <title>SahaYatri — Smart India Hackathon 2025 | Theena Thayalan N S</title>
+    <meta
+      name="description"
+      content="Case study: Eco-cultural tourism platform built for Smart India Hackathon 2025. React.js admin dashboard, Node.js REST APIs and PostgreSQL."
+    />
+    <link rel="canonical" href="https://theena-portfolio-site.vercel.app/projects/sahayatri" />
+    <meta property="og:title" content="SahaYatri — Smart India Hackathon 2025 | Theena Thayalan N S" />
+    <meta property="og:description" content="Reached the Smart India Hackathon 2025 finals with the SahaYatri project." />
+    <meta property="og:image" content="https://theena-portfolio-site.vercel.app/pull.jpg" />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../../pavilion.css" />
+    <link rel="stylesheet" href="../../heritage.css" />
+    <style>
+      body { background: #f8f3e6; color: #23332c; }
+      .cs-progress { position: fixed; top: 0; left: 0; height: 3px; background: #c5a46d; width: 0%; z-index: 60; }
+      .cs-bar { position: sticky; top: 0; left: 0; right: 0; height: auto; z-index: 40; background: rgba(6,27,21,.96); border-bottom: 1px solid rgba(197,164,109,.4); padding: 14px clamp(20px, 6vw, 72px); display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .cs-bar a { color: #e2c995; font: normal 0.78rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+      .cs-wrap { max-width: 980px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 40px) 84px; }
+      .cs-hero { padding-bottom: 28px; border-bottom: 1.5px solid #0d3428; }
+      .cs-hero h1 { font-size: clamp(2.2rem, 4.8vw, 3.8rem); color: #0d3428; text-shadow: none; margin: 12px 0 10px; }
+      .cs-hero p { font-size: 1.12rem; line-height: 1.62; max-width: 62ch; color: #23332c; }
+      .cs-plaque { display: inline-block; margin-top: 12px; padding: 6px 14px; background: #0d3428; color: #e2c995; border: 1px solid #c5a46d; font: normal 0.74rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+      .cs-sec { padding: 30px 0; border-bottom: 1px solid rgba(13,52,40,.18); }
+      .cs-sec:last-of-type { border-bottom: 0; }
+      .cs-sec h2 { font-size: clamp(1.5rem, 2.5vw, 2.1rem); color: #0d3428; margin: 6px 0 12px; }
+      .cs-sec p, .cs-sec li { font-size: 1rem; line-height: 1.68; max-width: 68ch; color: #23332c; }
+      .cs-label { font: normal 0.74rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #922f28; }
+      .cs-next { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px; border-top: 1.5px solid #0d3428; margin-top: 16px; }
+    </style>
+  </head>
+  <body>
+    <div class="cs-progress" id="csProgress" aria-hidden="true"></div>
+    <header class="cs-bar">
+      <a href="../../#projects">← Back to Projects</a>
+      <a href="../../Theena-Thayalan-Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    </header>
+    <main class="cs-wrap">
+      <div class="cs-hero">
+        <div class="cs-label">Innings 02 · Pull Shot · Eco-Cultural Tourism Platform</div>
+        <h1>SahaYatri</h1>
+        <p>
+          SahaYatri is an eco-cultural tourism platform developed for Smart India Hackathon 2025. I
+          built the React.js administration dashboard and integrated REST APIs to support vendor
+          verification, listing management and community activity monitoring.
+        </p>
+        <div class="cs-plaque">Smart India Hackathon 2025 · National Finalist</div>
+      </div>
+
+      <section class="cs-sec">
+        <div class="cs-label">01 · Project Overview &amp; 02 · My Contribution</div>
+        <h2>Administrative governance for regional tourism</h2>
+        <p>
+          Reached the Smart India Hackathon 2025 finals with the SahaYatri project. Within the
+          broader team build, my primary contribution was developing the React.js administrative
+          dashboard and integrating REST APIs connected to Node.js and PostgreSQL—allowing reviewers
+          to verify vendors, manage listings and monitor community activity. Other team-built
+          components remain outside my individual contribution.
+        </p>
+      </section>
+
+      <section class="cs-sec">
+        <div class="cs-label">03 · The Game Plan · Technical Architecture</div>
+        <h2>Request &amp; response workflow</h2>
+        <div class="arch-box">
+          <div class="arch-scroll">
+            <svg class="arch-svg" viewBox="0 0 700 185" role="img" aria-label="SahaYatri request and response architecture">
+              <path d="M158,68 L208,68 M328,68 L378,68 M498,68 L548,68" fill="none" stroke="rgba(212,175,115,0.75)" stroke-width="1.8" stroke-dasharray="4 4" />
+              <path d="M608,98 Q348,158 93,98" fill="none" stroke="rgba(166,45,45,0.8)" stroke-width="1.6" stroke-dasharray="5 5" />
+              <text x="350" y="146" fill="#e2c995" font-family="Mono, monospace" font-size="9.5" text-anchor="middle">JSON Response (updated records &amp; status)</text>
+              <g class="arch-node is-active" data-s="0" tabindex="0" role="button"><rect x="28" y="42" width="130" height="52" rx="3" /><text x="93" y="71">React.js Dashboard</text></g>
+              <g class="arch-node" data-s="1" tabindex="0" role="button"><rect x="208" y="42" width="120" height="52" rx="3" /><text x="268" y="71">REST API</text></g>
+              <g class="arch-node" data-s="2" tabindex="0" role="button"><rect x="378" y="42" width="120" height="52" rx="3" /><text x="438" y="71">Node.js / Express</text></g>
+              <g class="arch-node" data-s="3" tabindex="0" role="button"><rect x="548" y="42" width="122" height="52" rx="3" /><text x="609" y="71">PostgreSQL</text></g>
+            </svg>
+          </div>
+          <div class="arch-detail">
+            <small id="yTitle">Component · React.js Dashboard</small>
+            <p id="yDesc">Displays vendor profiles, listings and community activity so administrators can trigger verification updates.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <div class="cs-label">04 · Third Umpire Review · Interactive Demonstration</div>
+        <h2>Sample vendor verification</h2>
+        <div class="umpire-card">
+          <div class="eyebrow">Interactive example · sample data</div>
+          <h3>Forest Trail Guides</h3>
+          <p>A local eco-cultural guide in Ranchi, Jharkhand has submitted a profile matching registration details.</p>
+          <div class="umpire-meta">
+            <div><small>Vendor</small><span>Forest Trail Guides</span></div>
+            <div><small>Category</small><span>Eco-Cultural Guide</span></div>
+            <div><small>Location</small><span>Ranchi, Jharkhand</span></div>
+            <div><small>Status</small><span id="vState">Pending Verification</span></div>
+          </div>
+          <div class="choice">
+            <button type="button" id="vOk">Verify Vendor</button>
+            <button type="button" id="vReq">Request Details</button>
+            <button type="button" id="vReset">Reset</button>
+          </div>
+          <div id="vOut" role="status"></div>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <div class="cs-label">05 · Match Result</div>
+        <h2>Smart India Hackathon 2025 Finals</h2>
+        <p>
+          Reached the Smart India Hackathon 2025 finals with the SahaYatri project, delivering a
+          working React.js administration workflow integrated with Node.js REST APIs and PostgreSQL.
+        </p>
+      </section>
+
+      <div class="cs-next">
+        <a class="outline" href="../invoice-risk-management">← Previous: Invoice Risk Management</a>
+        <a class="solid-ink" href="../../#projects">Back to Projects</a>
+      </div>
+    </main>
+    <script>
+      const info = [
+        ["React.js Dashboard", "Displays vendor profiles, listings and community activity so administrators can trigger verification updates."],
+        ["REST API", "Carries vendor queries and verification updates cleanly between the React.js client and backend server."],
+        ["Node.js / Express", "Handles routing, request validation and SQL persistence calls against PostgreSQL."],
+        ["PostgreSQL", "Stores structured vendor records, listing entries and verification statuses, returning updated rows."]
+      ];
+      const gs = document.querySelectorAll("[data-s]");
+      gs.forEach((g, i) => g.addEventListener("click", () => {
+        gs.forEach((x, k) => x.classList.toggle("is-active", k === i));
+        document.getElementById("yTitle").textContent = "Component · " + info[i][0];
+        document.getElementById("yDesc").textContent = info[i][1];
+      }));
+      document.getElementById("vOk").onclick = () => {
+        document.getElementById("vState").textContent = "Verified (sample)";
+        document.getElementById("vOut").innerHTML = '<div class="umpire-board is-positive">VERIFIED</div>';
+      };
+      document.getElementById("vReq").onclick = () => {
+        document.getElementById("vState").textContent = "Pending Details (sample)";
+        document.getElementById("vOut").innerHTML = '<div class="umpire-board is-hold">PENDING</div>';
+      };
+      document.getElementById("vReset").onclick = () => {
+        document.getElementById("vState").textContent = "Pending Verification";
+        document.getElementById("vOut").textContent = "";
+      };
+      window.addEventListener("scroll", () => {
+        const h = document.documentElement;
+        document.getElementById("csProgress").style.width = ((h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100).toFixed(1) + "%";
+      }, { passive: true });
+    </script>
+  </body>
+</html>
