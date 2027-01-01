@@ -1148,6 +1148,248 @@ h1 {
   }
 }
 
+/* Prevent sticky nav from covering section headings on anchor jumps */
+section[id],
+footer[id] {
+  scroll-margin-top: 72px;
+}
+
+/* =====================================================================
+   BULLETPROOF MOBILE & LANDSCAPE HERO OVERLAP FIXES
+   Ensures zero text/face/header/rail collision from 320px through 780px
+   and on short landscape phones (e.g. 844x390) without altering desktop.
+   ===================================================================== */
+@media (max-aspect-ratio: 11/10), (max-width: 780px) {
+  #pavilion[data-mode="cover"] {
+    height: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+  }
+  #pavilion[data-mode="cover"] .poster {
+    height: clamp(300px, 44svh, 460px);
+    object-position: 62% 36%;
+    transform: scaleX(-1) scale(1.06);
+    filter: blur(1.8px) brightness(1.04) contrast(1.02);
+  }
+  #pavilion[data-mode="cover"] .hero-portrait {
+    top: 66px;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    height: clamp(235px, 34svh, 390px);
+    max-width: 84vw;
+    transform: translate3d(-50%, 0, 0);
+    -webkit-mask-image: linear-gradient(180deg, black 64%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
+    mask-image: linear-gradient(180deg, black 64%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
+  }
+  #pavilion[data-mode="cover"] .shade {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 27, 21, 0.84) 0%,
+      rgba(6, 27, 21, 0.16) 16%,
+      transparent 28%,
+      rgba(6, 27, 21, 0.65) 38%,
+      #061b15 50%,
+      #061b15 100%
+    );
+  }
+  #pavilion[data-mode="cover"] #cover.story {
+    position: relative;
+    z-index: 2;
+    margin: 0 max(20px, 6vw) 78px;
+    padding-top: clamp(295px, 40svh, 430px);
+    width: auto;
+    max-width: none;
+  }
+  #pavilion[data-mode="cover"] #cover .eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    gap: 10px;
+  }
+  #pavilion[data-mode="cover"] #cover .eyebrow::before {
+    width: 1.9em;
+  }
+  #pavilion[data-mode="cover"] #cover h1 {
+    font-size: clamp(2.35rem, 11.4vw, 3.6rem);
+    line-height: 0.98;
+    margin: 10px 0 12px;
+  }
+  #pavilion[data-mode="cover"] #cover p {
+    font-size: clamp(0.92rem, 3.7vw, 1.06rem);
+    line-height: 1.46;
+    max-width: 34ch;
+  }
+  #pavilion[data-mode="cover"] .hero-actions {
+    margin-top: 16px;
+    gap: 10px;
+  }
+  #pavilion[data-mode="cover"] .hero-actions .solid,
+  #pavilion[data-mode="cover"] .hero-actions .hero-play {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 0.88rem;
+  }
+  #pavilion[data-mode="cover"] .hero-meta-row {
+    margin-top: 14px;
+    gap: 12px;
+  }
+  #pavilion[data-mode="cover"] .hero-avail {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+  #pavilion[data-mode="cover"] .rail {
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Tablet portrait breathing room (768x1024) */
+@media (min-width: 600px) and (max-aspect-ratio: 11/10) {
+  #pavilion[data-mode="cover"] .poster {
+    height: 54svh;
+  }
+  #pavilion[data-mode="cover"] .hero-portrait {
+    top: 72px;
+    height: min(46svh, 480px);
+  }
+  #pavilion[data-mode="cover"] .shade {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 27, 21, 0.8) 0%,
+      transparent 18%,
+      rgba(6, 27, 21, 0.68) 48%,
+      #061b15 58%,
+      #061b15 100%
+    );
+  }
+  #pavilion[data-mode="cover"] #cover.story {
+    padding-top: min(50svh, 520px);
+  }
+  #pavilion[data-mode="cover"] #cover h1 {
+    font-size: clamp(3rem, 7.6vw, 4.4rem);
+  }
+}
+
+/* Tiny phones (320px - 375px wide): extra crisp spacing so buttons never crowd */
+@media (max-width: 375px) {
+  #pavilion[data-mode="cover"] .poster {
+    height: 255px;
+  }
+  #pavilion[data-mode="cover"] .hero-portrait {
+    top: 60px;
+    height: 215px;
+  }
+  #pavilion[data-mode="cover"] #cover.story {
+    margin: 0 18px 74px;
+    padding-top: 266px;
+  }
+  #pavilion[data-mode="cover"] .shade {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 27, 21, 0.84) 0%,
+      rgba(6, 27, 21, 0.12) 15%,
+      transparent 28%,
+      rgba(6, 27, 21, 0.72) 40%,
+      #061b15 49%,
+      #061b15 100%
+    );
+  }
+  #pavilion[data-mode="cover"] #cover h1 {
+    font-size: 2.3rem;
+  }
+  #pavilion[data-mode="cover"] .hero-actions {
+    gap: 8px;
+  }
+  #pavilion[data-mode="cover"] .hero-actions .solid,
+  #pavilion[data-mode="cover"] .hero-actions .hero-play {
+    padding: 0 12px;
+    font-size: 0.82rem;
+  }
+}
+
+/* Short landscape phones (e.g. 844x390, 915x412) */
+@media (orientation: landscape) and (max-height: 500px) {
+  #pavilion[data-mode="cover"] {
+    height: auto;
+    min-height: max(100svh, 430px);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 72px 0 64px;
+  }
+  #pavilion[data-mode="cover"] header {
+    height: 62px;
+    gap: 14px;
+  }
+  #pavilion[data-mode="cover"] header nav a {
+    font-size: 0.84rem;
+  }
+  #pavilion[data-mode="cover"] .poster {
+    height: 100%;
+    object-position: 61% 51%;
+    transform: scaleX(-1) scale(1.06);
+  }
+  #pavilion[data-mode="cover"] .hero-portrait {
+    top: auto;
+    bottom: 0;
+    left: 4%;
+    right: auto;
+    height: calc(100% - 58px);
+    max-width: 36vw;
+    transform: none;
+  }
+  #pavilion[data-mode="cover"] .shade {
+    background:
+      linear-gradient(180deg, rgba(6, 27, 21, 0.88), transparent 22%, transparent 76%, rgba(6, 27, 21, 0.92)),
+      linear-gradient(90deg, rgba(6, 27, 21, 0.06) 0%, rgba(6, 27, 21, 0.25) 38%, rgba(6, 27, 21, 0.82) 56%, rgba(6, 27, 21, 0.92) 100%);
+  }
+  #pavilion[data-mode="cover"] #cover.story {
+    margin: 0 max(24px, 5vw) 0 0;
+    padding-top: 0;
+    width: 54vw;
+    max-width: 480px;
+  }
+  #pavilion[data-mode="cover"] #cover h1 {
+    font-size: clamp(2rem, 9.5vh, 2.85rem);
+    margin: 6px 0 8px;
+  }
+  #pavilion[data-mode="cover"] #cover p {
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+  #pavilion[data-mode="cover"] .hero-actions {
+    margin-top: 12px;
+    gap: 10px;
+  }
+  #pavilion[data-mode="cover"] .hero-actions .solid,
+  #pavilion[data-mode="cover"] .hero-actions .hero-play {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 0.84rem;
+  }
+  #pavilion[data-mode="cover"] .hero-meta-row {
+    margin-top: 10px;
+    gap: 10px;
+  }
+  #pavilion[data-mode="cover"] .rail {
+    bottom: 10px;
+  }
+}
+
+/* Kit Bag clean wrapping on narrow phones */
+@media (max-width: 480px) {
+  .kit-cat-head {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sticky-logo span {
+    font-size: 1.05rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .board-lamp,
   .seam-timeline::before {
